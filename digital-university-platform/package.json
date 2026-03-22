@@ -1,0 +1,32 @@
+{
+  "name": "digital-university-platform",
+  "version": "1.0.0",
+  "description": "Modern digital university services platform for students, teachers, and administration",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:student\" \"npm run dev:teacher\" \"npm run dev:admin\"",
+    "dev:student": "npm run dev --workspace=apps/student-portal",
+    "dev:teacher": "npm run dev --workspace=apps/teacher-portal",
+    "dev:admin": "npm run dev --workspace=apps/admin-portal",
+    "build": "npm run build --workspaces",
+    "lint": "eslint . --ext .ts,.tsx",
+    "test": "vitest",
+    "docker:up": "docker-compose -f infrastructure/docker/docker-compose.yml up -d",
+    "docker:down": "docker-compose -f infrastructure/docker/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.0",
+    "concurrently": "^8.2.0",
+    "vitest": "^1.3.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
